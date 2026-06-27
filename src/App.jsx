@@ -73,6 +73,11 @@ function App() {
     setHours(task.hours)
     setEditId(task.id)
     setPriority(task.priority)
+
+    window.scrollTo({
+        top:0,
+        behavior: "smooth"
+      })
   };
 
   const totalTasks= tasks.length
@@ -94,6 +99,13 @@ function App() {
       </p>
       </div>
 
+       {
+       editId && (
+         <div className="bg-yellow-100 border border-yellow-300 text-yellow-800 p-3 rounded-lg mb-4">
+         ✏️ Editing Task...
+         </div>
+       )
+       }
 
       <div className=" bg-white p-6 rounded-2xl shadow-lg mb-6 ">
       <input
