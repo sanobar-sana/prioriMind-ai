@@ -5,6 +5,7 @@ import Dashboard from "./components/Dashboard";
 import ProgressBar from "./components/ProgressBar";
 import AIRecommendation from './components/AIRecommendation';
 import AiInsights from './components/AiInsights';
+import VoiceInput from './components/VoiceInput';
 
 function App() {
   const [taskName, setTaskName] = useState("")
@@ -108,6 +109,8 @@ function App() {
        }
 
       <div className=" bg-white p-6 rounded-2xl shadow-lg mb-6 ">
+
+      <div className='flex items-center gap-2 mb-4'>
       <input
         className="w-full border border-gray-300 rounded-xl p-3 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400 "
         type="text"
@@ -115,6 +118,10 @@ function App() {
         value={taskName}
         onChange={(e) => setTaskName(e.target.value)}
       />
+      <VoiceInput 
+      setTaskName = {setTaskName}
+      />
+      </div>
       
       <div>
         <p className='text-sm text-gray-500 mb-1'>
